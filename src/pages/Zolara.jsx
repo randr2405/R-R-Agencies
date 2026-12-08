@@ -21,6 +21,21 @@ const story = [
   { title: 'The logo', desc: 'A shopping bag shaped like a Z, with a flowing gold curve for movement and connection.' },
 ]
 
+const purpose = [
+  { title: 'Our mission', desc: 'To connect, empower and create opportunities for South African businesses through an accessible and inclusive digital marketplace.' },
+  { title: 'Our vision', desc: 'To become a leading South African marketplace that brings local suppliers and consumers together while contributing to the growth and development of the country’s economy.' },
+]
+
+const values = [
+  'Supporting 100% South African suppliers',
+  'Empowering small businesses and entrepreneurs',
+  'Creating greater visibility for local businesses',
+  'Encouraging South Africans to support local enterprises',
+  'Building meaningful connections between suppliers and customers',
+  'Promoting local economic growth and entrepreneurship',
+  'Making local products and businesses more accessible through technology',
+]
+
 const ease = [0.22, 1, 0.36, 1]
 
 const STYLES = `
@@ -73,6 +88,9 @@ const STYLES = `
 .zo-rows { max-width: 780px; margin: 2.8rem auto 0; text-align: left; }
 .zo-row { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 26px 0; border-top: 1px solid rgba(201, 162, 75, 0.5); }
 .zo-row h3 { font-size: 1.35rem; color: var(--emerald); }
+
+.zo-values { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 900px; margin: 2.8rem auto 0; padding: 0; }
+.zo-values li { padding: 12px 22px; border-radius: 999px; background: #fff; border: 1px solid var(--gold); color: var(--emerald); font-weight: 600; }
 
 .zo-footer { background: var(--emerald); color: rgba(250, 246, 238, 0.8); text-align: center; padding: 32px 20px; font-size: 0.9rem; border-top: 3px solid var(--gold); }
 
@@ -134,7 +152,7 @@ export default function Zolara() {
               transition={{ duration: 1, ease }}
             />
           </h1>
-          <p className="zo-lede">A South African marketplace where you can buy local products and book local services in one place.</p>
+          <p className="zo-lede">South Africa’s local marketplace. We’re now welcoming South African suppliers, ahead of our launch to buyers.</p>
           <div className="zo-cta">
             <a href={SITE} target="_blank" rel="noopener noreferrer" className="zo-btn zo-btn-solid">Visit Zolara</a>
             <a href="#how" className="zo-btn">How it works</a>
@@ -155,7 +173,7 @@ export default function Zolara() {
         </section>
 
         <section className="zo-section" id="how">
-          <h2>How Zolara works</h2>
+          <h2>How Zolara will work</h2>
           <Cards items={ways} />
         </section>
 
@@ -170,6 +188,25 @@ export default function Zolara() {
             </Reveal>
           </section>
         </div>
+
+        <section className="zo-section">
+          <h2>Where we’re heading</h2>
+          <div className="zo-rows">
+            {purpose.map(p => (
+              <Reveal className="zo-row" key={p.title}>
+                <h3>{p.title}</h3>
+                <p>{p.desc}</p>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        <section className="zo-section" style={{ paddingTop: 0 }}>
+          <h2>What we stand for</h2>
+          <ul className="zo-values">
+            {values.map(v => <li key={v}>{v}</li>)}
+          </ul>
+        </section>
 
         <section className="zo-section">
           <h2>Who it is for</h2>
@@ -191,7 +228,7 @@ export default function Zolara() {
         <div className="zo-green">
           <section className="zo-section">
             <h2>Get in touch</h2>
-            <p className="zo-intro">Want to sell or offer your services on Zolara? Talk to us.</p>
+            <p className="zo-intro">Supplier onboarding is open. Established business or just starting out, there’s room for you to grow.</p>
             <div className="zo-cta">
               <a href={SITE} target="_blank" rel="noopener noreferrer" className="zo-btn zo-btn-gold">www.zolara.co.za</a>
               <a href="mailto:info@rragencies.co.za" className="zo-btn" style={{ borderColor: '#C9A24B' }}>info@rragencies.co.za</a>
@@ -201,7 +238,7 @@ export default function Zolara() {
         </div>
       </main>
 
-      <footer className="zo-footer">© 2026 Zolara, owned by R&amp;R Agencies. All rights reserved.</footer>
+      <footer className="zo-footer">Zolara: South Africa, Connected.<br />© 2026 Zolara, owned by R&amp;R Agencies. All rights reserved.</footer>
     </div>
   )
 }
