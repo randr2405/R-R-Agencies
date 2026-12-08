@@ -1,4 +1,5 @@
-import { motion, useScroll, useSpring } from 'framer-motion'
+import { useEffect, useRef } from 'react'
+import { motion, useMotionValue, useScroll, useSpring } from 'framer-motion'
 import { Link } from 'react-router-dom'
 
 const SITE = 'https://www.zolara.co.za'
@@ -64,20 +65,31 @@ const STYLES = `
 .zo .zo-back { position: fixed; top: 16px; left: 18px; z-index: 60; padding: 8px 16px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; background: var(--emerald); color: var(--cream); border: 1px solid var(--gold); }
 
 .zo-hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 90px 20px 130px; background: #fefefe; }
-.zo-logo { display: block; width: min(760px, 100%); height: auto; }
+.zo-logo { display: block; width: min(440px, 100%); height: auto; }
 .zo-lede { max-width: 34rem; margin-top: 0.5rem !important; font-size: 1.1rem; }
 .zo-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 2rem; }
 .zo .zo-btn { padding: 13px 28px; border-radius: 999px; font-weight: 700; border: 1px solid var(--emerald); transition: transform 250ms ease; }
 .zo-btn:hover { transform: translateY(-3px); }
 .zo .zo-btn-solid { background: var(--emerald); color: var(--cream); }
 .zo .zo-btn-gold { background: var(--gold); border-color: var(--gold); color: var(--emerald); }
-.zo-swoosh { position: absolute; left: 0; bottom: 0; width: 100%; height: 110px; }
+
+.zo .zo-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 20px; padding: 80px clamp(20px, 5vw, 70px) 50px; background: radial-gradient(circle at 75% 45%, #17694F, #0B3D2E 45%, #05221A); color: var(--cream); }
+.zo-copy { display: flex; flex-direction: column; align-items: center; perspective: 1200px; }
+.zo-plate { display: block; padding: 14px; border-radius: 26px; background: #fff; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45), 8px 8px 0 var(--gold); margin-bottom: 1.8rem; }
+.zo-globe { width: 100%; height: min(80vh, 680px); }
+.zo .zo-hero .zo-btn { border-color: var(--gold); }
+.zo .zo-hero .zo-btn-solid { background: var(--gold); color: var(--emerald); }
+.zo-flip { perspective: 900px; display: grid; }
+@media (max-width: 800px) {
+  .zo .zo-hero { grid-template-columns: 1fr; }
+  .zo-globe { height: 420px; }
+}
 
 .zo-section { max-width: 1120px; margin: 0 auto; padding: clamp(60px, 9vw, 110px) 20px; text-align: center; }
 .zo-section h2 { font-size: clamp(2rem, 4.5vw, 3rem); color: var(--emerald); }
 .zo-section h2::after { content: ''; display: block; width: 70px; height: 2px; margin: 1rem auto 0; background: var(--gold); }
 .zo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 2.8rem; text-align: left; }
-.zo-card { padding: 56px 28px 32px; border-radius: 120px 120px 22px 22px; background: #fff; border: 1px solid rgba(201, 162, 75, 0.45); text-align: center; }
+.zo-card { padding: 56px 28px 32px; border-radius: 120px 120px 22px 22px; background: #fff; border: 1px solid rgba(201, 162, 75, 0.45); text-align: center; box-shadow: 0 22px 40px rgba(11, 61, 46, 0.14), 0 6px 0 var(--gold); }
 .zo-card h3 { font-size: 1.5rem; color: var(--deep-gold); margin-bottom: 0.6rem; }
 
 .zo-green { background: var(--emerald); color: var(--cream); }
@@ -103,6 +115,149 @@ const STYLES = `
 }
 `
 
+function Globe() {
+  const ref = useRef(null)
+
+  useEffect(() => {
+    const canvas = ref.current
+    const ctx = canvas.getContext('2d')
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const dots = Array.from({ length: 420 }, (_, i) => {
+      const y = 1 - (i / 419) * 2
+      const q = Math.sqrt(1 - y * y)
+      const a = i * 2.39996
+      return [Math.cos(a) * q, y, Math.sin(a) * q]
+    })
+    const links = Array.from({ length: 14 }, (_, i) => [dots[(i * 29 + 40) % 420], dots[(i * 83 + 150) % 420]])
+    const mouse = { x: 0, y: 0 }
+    let w = 0
+    let h = 0
+    let raf
+
+    const resize = () => {
+      const d = Math.min(window.devicePixelRatio || 1, 2)
+      w = canvas.clientWidth
+      h = canvas.clientHeight
+      canvas.width = w * d
+      canvas.height = h * d
+      ctx.setTransform(d, 0, 0, d, 0, 0)
+    }
+    const move = e => {
+      mouse.x = e.clientX / window.innerWidth - 0.5
+      mouse.y = e.clientY / window.innerHeight - 0.5
+    }
+
+    const draw = t => {
+      const spin = t * 0.00018 + mouse.x * 1.2
+      const tilt = -0.35 + mouse.y * 0.6
+      const R = Math.min(w * 0.46, h * 0.4)
+      const project = ([x, y, z], turn = spin) => {
+        const x1 = x * Math.cos(turn) + z * Math.sin(turn)
+        const z1 = z * Math.cos(turn) - x * Math.sin(turn)
+        const y2 = y * Math.cos(tilt) - z1 * Math.sin(tilt)
+        const z2 = y * Math.sin(tilt) + z1 * Math.cos(tilt)
+        const k = 3 / (3 - z2)
+        return [w / 2 + x1 * R * k, h / 2 + y2 * R * k, z2, k]
+      }
+      ctx.clearRect(0, 0, w, h)
+
+      dots.forEach(dot => {
+        const [x, y, z, k] = project(dot)
+        ctx.fillStyle = `rgba(250, 246, 238, ${0.08 + (z + 1) * 0.22})`
+        ctx.beginPath()
+        ctx.arc(x, y, 1.4 * k, 0, Math.PI * 2)
+        ctx.fill()
+      })
+
+      links.forEach(([a, b], i) => {
+        const at = u => {
+          const v = a.map((n, j) => n + (b[j] - n) * u)
+          const len = Math.hypot(...v) || 1
+          const lift = 1 + Math.sin(Math.PI * u) * 0.28
+          return project(v.map(n => (n / len) * lift))
+        }
+        ctx.beginPath()
+        for (let u = 0; u <= 1.001; u += 0.05) {
+          const [x, y] = at(u)
+          ctx.lineTo(x, y)
+        }
+        ctx.strokeStyle = 'rgba(201, 162, 75, 0.45)'
+        ctx.lineWidth = 1
+        ctx.stroke()
+        const [px, py, , pk] = at((t * 0.00025 + i / 14) % 1)
+        ctx.fillStyle = '#F3D58A'
+        ctx.beginPath()
+        ctx.arc(px, py, 3 * pk, 0, Math.PI * 2)
+        ctx.fill()
+      })
+
+      const words = ['Shop it', 'Book it', 'Love it']
+      words
+        .map((word, i) => {
+          const a = t * 0.0004 + (i * Math.PI * 2) / 3
+          return [word, project([Math.cos(a) * 1.35, 0.15, Math.sin(a) * 1.35], 0)]
+        })
+        .forEach(([word, [x, y, z, k]]) => {
+          ctx.globalAlpha = Math.max(0.2, (z + 1.4) / 2.4)
+          ctx.font = `${Math.round(R * 0.11 * k)}px Marcellus, serif`
+          ctx.textAlign = 'center'
+          ctx.fillStyle = '#F3D58A'
+          ctx.fillText(word, x, y)
+          ctx.globalAlpha = 1
+        })
+
+      if (!still) raf = requestAnimationFrame(draw)
+    }
+
+    const onResize = () => {
+      resize()
+      if (still) draw(4000)
+    }
+    resize()
+    raf = requestAnimationFrame(still ? () => draw(4000) : draw)
+    window.addEventListener('resize', onResize)
+    window.addEventListener('pointermove', move)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('resize', onResize)
+      window.removeEventListener('pointermove', move)
+    }
+  }, [])
+
+  return <canvas ref={ref} className="zo-globe" aria-hidden="true" />
+}
+
+function Tilt({ children, delay }) {
+  const rx = useMotionValue(0)
+  const ry = useMotionValue(0)
+  const rotateX = useSpring(rx, { stiffness: 200, damping: 18 })
+  const rotateY = useSpring(ry, { stiffness: 200, damping: 18 })
+
+  const move = e => {
+    const b = e.currentTarget.getBoundingClientRect()
+    ry.set(((e.clientX - b.left) / b.width - 0.5) * 18)
+    rx.set(-((e.clientY - b.top) / b.height - 0.5) * 18)
+  }
+  const leave = () => {
+    rx.set(0)
+    ry.set(0)
+  }
+
+  return (
+    <motion.div
+      className="zo-flip"
+      initial={{ opacity: 0, rotateY: -70, y: 40 }}
+      whileInView={{ opacity: 1, rotateY: 0, y: 0 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.9, delay, ease }}
+    >
+      <motion.div className="zo-card" style={{ rotateX, rotateY }} onPointerMove={move} onPointerLeave={leave}>
+        {children}
+      </motion.div>
+    </motion.div>
+  )
+}
+
 function Reveal({ children, className, delay = 0 }) {
   return (
     <motion.div
@@ -121,10 +276,10 @@ function Cards({ items }) {
   return (
     <div className="zo-grid">
       {items.map((item, i) => (
-        <Reveal className="zo-card" key={item.title} delay={i * 0.1}>
+        <Tilt key={item.title} delay={i * 0.15}>
           <h3>{item.title}</h3>
           <p>{item.desc}</p>
-        </Reveal>
+        </Tilt>
       ))}
     </div>
   )
@@ -142,34 +297,20 @@ export default function Zolara() {
 
       <main>
         <section className="zo-hero">
-          <h1>
-            <motion.img
-              className="zo-logo"
-              src="/logos/zolara.png"
-              alt="Zolara. Shop it. Book it. Love it."
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1, ease }}
-            />
-          </h1>
+          <div className="zo-copy">
+            <h1>
+              <motion.span className="zo-plate" initial={{ opacity: 0, rotateY: 90 }} animate={{ opacity: 1, rotateY: 0 }} transition={{ duration: 1.3, ease }}>
+                <img className="zo-logo" src="/logos/zolara.png" alt="Zolara. Shop it. Book it. Love it." />
+              </motion.span>
+            </h1>
           <p className="zo-lede">South Africa’s local marketplace. We’re now welcoming South African suppliers, ahead of our launch to buyers.</p>
           <div className="zo-cta">
             <a href={SITE} target="_blank" rel="noopener noreferrer" className="zo-btn zo-btn-solid">Visit Zolara</a>
             <a href="#how" className="zo-btn">How it works</a>
             <a href="mailto:info@rragencies.co.za?subject=Listing%20on%20Zolara" className="zo-btn">List your business</a>
           </div>
-          <svg className="zo-swoosh" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 110 C300 20 600 140 1200 20 L1200 110 Z" fill="#FAF6EE" />
-            <motion.path
-              d="M0 100 C300 10 600 130 1200 10"
-              fill="none"
-              stroke="#C9A24B"
-              strokeWidth="5"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 2, delay: 0.5, ease }}
-            />
-          </svg>
+          </div>
+          <Globe />
         </section>
 
         <section className="zo-section" id="how">
