@@ -8,6 +8,7 @@ const divisions = [
   { name: 'Astorra', short: 'Business Software', path: '/astorra', logo: '/logos/astorra.png', color: '#7B61FF' },
   { name: 'R&R Atelier', short: 'Nails', path: '/atelier', logo: '/logos/atelier.png', color: '#B36BFF' },
   { name: 'Sports & Lifestyle', short: 'Clothing Brand', path: '/sports-lifestyle', logo: '/logos/sports-lifestyle.png', color: '#4DFFB0', titleColor: '#FFFFFF' },
+  { name: 'Zolara', short: 'Local Marketplace', path: '/zolara', logo: '/logos/zolara.png', color: '#1F9D73' },
 ]
 
 const BACKGROUND = '#07070d'

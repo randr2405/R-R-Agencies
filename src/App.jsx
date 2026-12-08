@@ -5,8 +5,10 @@ import SiteSolutions from './pages/SiteSolutions'
 import Agencies from './pages/Agencies'
 import Atelier from './pages/Atelier'
 import SportsLifestyle from './pages/SportsLifestyle'
+import Zolara from './pages/Zolara'
 import Astorra from './pages/Astorra'
 import './App.css'
+
 
 function AnimatedRoutes() {
   const location = useLocation()
@@ -19,6 +21,7 @@ function AnimatedRoutes() {
         <Route path="/atelier" element={<Atelier />} />
         <Route path="/sports-lifestyle" element={<SportsLifestyle />} />
         <Route path="/astorra" element={<Astorra />} />
+        <Route path="/zolara" element={<Zolara />} />
       </Routes>
     </AnimatePresence>
   )
