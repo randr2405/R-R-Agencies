@@ -1,6 +1,8 @@
 import { motion, useScroll, useSpring } from 'framer-motion'
 import { Link } from 'react-router-dom'
 
+const SITE = 'https://www.zolara.co.za'
+
 const ways = [
   { title: 'Shop it', desc: 'Browse and buy products from local South African sellers.' },
   { title: 'Book it', desc: 'Find and book local service providers.' },
@@ -53,13 +55,14 @@ const STYLES = `
 .zo .zo-btn { padding: 13px 28px; border-radius: 999px; font-weight: 700; border: 1px solid var(--emerald); transition: transform 250ms ease; }
 .zo-btn:hover { transform: translateY(-3px); }
 .zo .zo-btn-solid { background: var(--emerald); color: var(--cream); }
+.zo .zo-btn-gold { background: var(--gold); border-color: var(--gold); color: var(--emerald); }
 .zo-swoosh { position: absolute; left: 0; bottom: 0; width: 100%; height: 110px; }
 
 .zo-section { max-width: 1120px; margin: 0 auto; padding: clamp(60px, 9vw, 110px) 20px; text-align: center; }
 .zo-section h2 { font-size: clamp(2rem, 4.5vw, 3rem); color: var(--emerald); }
 .zo-section h2::after { content: ''; display: block; width: 70px; height: 2px; margin: 1rem auto 0; background: var(--gold); }
 .zo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 2.8rem; text-align: left; }
-.zo-card { padding: 32px 28px; border-radius: 120px 120px 22px 22px; background: #fff; border: 1px solid rgba(201, 162, 75, 0.45); text-align: center; padding-top: 56px; }
+.zo-card { padding: 56px 28px 32px; border-radius: 120px 120px 22px 22px; background: #fff; border: 1px solid rgba(201, 162, 75, 0.45); text-align: center; }
 .zo-card h3 { font-size: 1.5rem; color: var(--deep-gold); margin-bottom: 0.6rem; }
 
 .zo-green { background: var(--emerald); color: var(--cream); }
@@ -133,7 +136,8 @@ export default function Zolara() {
           </h1>
           <p className="zo-lede">A South African marketplace where you can buy local products and book local services in one place.</p>
           <div className="zo-cta">
-            <a href="#how" className="zo-btn zo-btn-solid">How it works</a>
+            <a href={SITE} target="_blank" rel="noopener noreferrer" className="zo-btn zo-btn-solid">Visit Zolara</a>
+            <a href="#how" className="zo-btn">How it works</a>
             <a href="mailto:info@rragencies.co.za?subject=Listing%20on%20Zolara" className="zo-btn">List your business</a>
           </div>
           <svg className="zo-swoosh" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
@@ -189,6 +193,7 @@ export default function Zolara() {
             <h2>Get in touch</h2>
             <p className="zo-intro">Want to sell or offer your services on Zolara? Talk to us.</p>
             <div className="zo-cta">
+              <a href={SITE} target="_blank" rel="noopener noreferrer" className="zo-btn zo-btn-gold">www.zolara.co.za</a>
               <a href="mailto:info@rragencies.co.za" className="zo-btn" style={{ borderColor: '#C9A24B' }}>info@rragencies.co.za</a>
               <a href="tel:0813365266" className="zo-btn" style={{ borderColor: '#C9A24B' }}>081 336 5266</a>
             </div>
